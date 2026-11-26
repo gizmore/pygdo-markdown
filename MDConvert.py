@@ -20,7 +20,7 @@ class MDConvert:
             return self.to_txt(self._text)
 
     def to_html(self, text):
-        return markdown.markdown(text)
+        return markdown.markdown(text, extensions=['tables'])
 
     def to_telegram(self, text):
         return html(self.to_html(text))
