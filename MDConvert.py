@@ -22,6 +22,22 @@ class MDConvert:
     def to_html(self, text):
         return markdown.markdown(text, extensions=['tables'])
 
+    @staticmethod
+    def user_html(text: str) -> str:
+        """Render untrusted Markdown for the web, without raw HTML or embeds."""
+        import nh3
+
+        parser = markdown.Markdown(extensions=['tables', 'fenced_code'])
+        parser.preprocessors.deregister('html_block')
+        parser.inlinePatterns.deregister('html')
+        return nh3.clean(
+            parser.convert(text),
+            tags={'a', 'blockquote', 'br', 'code', 'em', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+                  'hr', 'li', 'ol', 'p', 'pre', 'strong', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'ul'},
+            attributes={'a': {'href', 'title'}, 'ol': {'start'}},
+            url_schemes={'http', 'https', 'mailto'},
+        )
+
     def to_telegram(self, text):
         return html(self.to_html(text))
 
