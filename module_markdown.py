@@ -13,5 +13,5 @@ class module_markdown(GDO_Module):
             'message',
         ]
 
-    def gdo_init(self):
+    def gdo_init_gdts(self):
         GDT_Editor.register(MarkdownEditor)
